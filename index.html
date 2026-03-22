@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eid Mubarak Laraib 💖</title>
+    <style>
+        /* General Reset & Fonts */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Georgia', serif; }
+        body { overflow: hidden; background: #fff; transition: background 0.5s ease; }
+
+        /* Page Layout */
+        .page {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            position: relative;
+            animation: fadeIn 1.2s ease-out;
+        }
+        .active { display: flex; }
+
+        /* Themes */
+        .light-mode { background-color: #fdfaf5; color: #5d4037; }
+        .dark-mode { background-color: #0d1117; color: #e2b04c; }
+        .mixed-mode { background: linear-gradient(135deg, #1a1a1a, #4a332d); color: #fff; }
+
+        /* Lantern & Lights Animation */
+        .lantern-container {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .lantern {
+            position: absolute;
+            width: 30px; height: 45px;
+            background: rgba(255, 215, 0, 0.6);
+            border-radius: 5px;
+            box-shadow: 0 0 15px #ffd700;
+            animation: float 6s infinite ease-in-out;
+        }
+        .lantern::after {
+            content: "";
+            position: absolute;
+            bottom: -5px; left: 5px;
+            width: 20px; height: 5px;
+            background: #ffd700;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.7; }
+            50% { transform: translateY(-50px) rotate(5deg); opacity: 1; }
+        }
+
+        /* Typography */
+        h1 { font-size: 3rem; margin-bottom: 10px; text-shadow: 2px 2px 10px rgba(0,0,0,0.1); }
+        .glow { animation: glowText 2s infinite alternate; }
+        @keyframes glowText {
+            from { text-shadow: 0 0 10px #fff, 0 0 20px #e2b04c; }
+            to { text-shadow: 0 0 20px #fff, 0 0 40px #ffcc00; }
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-gold { background: #e2b04c; color: #fff; }
+        .btn-gold:hover { transform: scale(1.1); box-shadow: 0 5px 15px rgba(226, 176, 76, 0.4); }
+        .btn-outline { background: transparent; border: 2px solid #e2b04c; color: #e2b04c; }
+
+        #noBtn { position: absolute; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-10px); } 75% { transform: translateX(10px); } }
+        .shake { animation: shake 0.4s ease-in-out; }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .btn { padding: 12px 25px; font-size: 0.9rem; }
+        }
+    </style>
+</head>
+<body onload="initLanterns()">
+
+    <!-- PAGE 1: Grand Opening -->
+    <div id="page1" class="page light-mode active">
+        <div class="lantern-container"></div>
+        <h1 style="color: #b08d57;">Eid Mubarak 2026, <br>Laraib 💖</h1>
+        <p style="font-style: italic; font-size: 1.2rem;">From Muhammad Awais</p>
+        <br><br>
+        <button class="btn btn-gold" onclick="nextPage(2)">Start the Surprise</button>
+    </div>
+
+    <!-- PAGE 2: Interactive Question -->
+    <div id="page2" class="page dark-mode">
+        <div class="lantern-container"></div>
+        <h1>Do you love me? ❤️</h1>
+        <div style="margin-top: 30px; position: relative; width: 100%; height: 100px;">
+            <button class="btn btn-gold" onclick="nextPage(3)">YES</button>
+            <button id="noBtn" class="btn btn-outline" onmouseover="moveNoButton()">NO</button>
+        </div>
+    </div>
+
+    <!-- PAGE 3: Playful Question -->
+    <div id="page3" class="page light-mode">
+        <div class="lantern-container"></div>
+        <h1>Which fun surprise do you choose for Eid?</h1>
+        <p>Choose wisely, my love!</p>
+        <br>
+        <button id="opt1" class="btn btn-gold" onclick="nextPage(4)">Option 1: A Moonlit Walk 🌙</button>
+        <button id="opt2" class="btn btn-gold" onclick="wrongChoice()">Option 2: Extra Eidi 💸</button>
+    </div>
+
+    <!-- PAGE 4: Sweet Message -->
+    <div id="page4" class="page dark-mode">
+        <div class="lantern-container"></div>
+        <h1 class="glow">To My Dearest Laraib</h1>
+        <p style="max-width: 600px; line-height: 1.6; font-size: 1.3rem;">
+            On this second day of Eid, I find myself thinking of how much brighter 
+            you make my world. You are the light in my life, the peace in my heart, 
+            and the most beautiful blessing I have ever received.
+        </p>
+        <br>
+        <button class="btn btn-outline" onclick="nextPage(5)">Continue →</button>
+    </div>
+
+    <!-- PAGE 5: Eid Wishes -->
+    <div id="page5" class="page light-mode">
+        <div class="lantern-container"></div>
+        <h1 style="font-size: 2.5rem;">🌙 Taqabbalallahu Minna Wa Minkum</h1>
+        <p style="max-width: 500px; font-size: 1.1rem; color: #6d4c41;">
+            May Allah bless our bond with infinite happiness. May this Eid bring us closer 
+            and fill your life with the same joy you bring into mine every single day.
+        </p>
+        <div style="margin-top: 20px; font-size: 2rem;">✨🕌✨</div>
+        <br>
+        <button class="btn btn-gold" onclick="nextPage(6)">One last thing...</button>
+    </div>
+
+    <!-- PAGE 6: Surprise Reveal -->
+    <div id="page6" class="page dark-mode">
+        <div class="lantern-container"></div>
+        <h1>A Hidden Message...</h1>
+        <button id="revealBtn" class="btn btn-gold" onclick="revealSurprise()">Click for Your Eid Surprise 💌</button>
+        <div id="surpriseMsg" style="display:none; margin-top: 20px; animation: fadeIn 1s;">
+            <h2 style="color: #ffd700;">"I have a special date planned for us tonight!"</h2>
+            <p>Check your WhatsApp for the location. 😉</p>
+            <br>
+            <button class="btn btn-outline" onclick="nextPage(7)">Final Note</button>
+        </div>
+    </div>
+
+    <!-- PAGE 7: Final Page -->
+    <div id="page7" class="page mixed-mode">
+        <div class="lantern-container"></div>
+        <h1 class="glow" style="font-size: 2.2rem;">My Promise...</h1>
+        <p style="font-size: 1.4rem; padding: 20px;">
+            "There is no Eid to me without seeing your beautiful smile 💖"
+        </p>
+        <p style="font-weight: bold; letter-spacing: 2px;">FOREVER YOURS, MUHAMMAD AWAIS</p>
+        <br>
+        <button class="btn btn-gold" onclick="nextPage(1)">View Again? ❤️</button>
+    </div>
+
+    <script>
+        // Page Navigation
+        function nextPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('page' + num).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // Page 2: Moving "NO" button
+        function moveNoButton() {
+            const btn = document.getElementById('noBtn');
+            // Calculate random positions within the viewport, staying away from edges
+            const x = Math.random() * (window.innerWidth - 150);
+            const y = Math.random() * (window.innerHeight - 100);
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        // Page 3: Wiggle Animation
+        function wrongChoice() {
+            const btn = document.getElementById('opt2');
+            btn.classList.add('shake');
+            setTimeout(() => btn.classList.remove('shake'), 400);
+            alert("Laraib! You know a walk with me is priceless! Try the other one. 😉");
+        }
+
+        // Page 6: Surprise Reveal
+        function revealSurprise() {
+            document.getElementById('revealBtn').style.display = 'none';
+            document.getElementById('surpriseMsg').style.display = 'block';
+        }
+
+        // Lantern Generation
+        function initLanterns() {
+            const containers = document.querySelectorAll('.lantern-container');
+            containers.forEach(container => {
+                for (let i = 0; i < 12; i++) {
+                    const lantern = document.createElement('div');
+                    lantern.className = 'lantern';
+                    lantern.style.left = Math.random() * 100 + '%';
+                    lantern.style.top = Math.random() * 100 + '%';
+                    lantern.style.animationDelay = Math.random() * 5 + 's';
+                    lantern.style.transform = `scale(${0.5 + Math.random()})`;
+                    container.appendChild(lantern);
+                }
+            });
+        }
+    </script>
+</body>
+</html>
